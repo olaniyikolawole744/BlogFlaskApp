@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head>
+    <title>My Blog</title>
+</head>
+<body>
+    <h1>Blog Posts</h1>
+    {% for title, content in posts %}
+        <h2>{{ title }}</h2>
+        <p>{{ content }}</p>
+    {% endfor %}
+</body>
+</html>

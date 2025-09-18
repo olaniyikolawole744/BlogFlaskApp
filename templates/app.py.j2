@@ -1,0 +1,29 @@
+from flask import Flask, render_template
+import mysql.connector
+import os
+
+app = Flask(__name__)
+
+# Database configuration from environment variables
+db_config = {
+    'user': os.getenv('DB_USER', '{{ db_user }}'),
+    'password': os.getenv('DB_PASSWORD', '{{ db_password }}'),
+    'host': os.getenv('DB_HOST', 'localhost'),
+    'database': os.getenv('DB_NAME', 'blog_db')
+}
+
+@app.route('/')
+def index():
+    try:
+        connection = mysql.connector.connect(**db_config)
+        cursor = connection.cursor()
+        cursor.execute("SELECT title, content FROM posts")
+        posts = cursor.fetchall()
+        cursor.close()
+        connection.close()
+        return render_template('index.html', posts=posts)
+    except Exception as e:
+        return f"Error connecting to the database: {e}"
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000, debug=True)
